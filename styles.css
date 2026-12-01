@@ -1,84 +1,129 @@
-body{
+
+* {
+    box-sizing: border-box;
+}
+
+body {
     margin: 0;
+    padding: 30px 15px;
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #d4d490;
+    background: #FFF1F6;
     display: flex;
     justify-content: center;
-    
+    min-height: 100vh;
 }
 
-h1{
-    margin-bottom: 10px;
-    text-align: left;
-    padding-left: 105px;
-    color: rgb(12, 12, 12);
-    
-}
-
-.tablero{
-    display: grid;
-    grid-template-columns: repeat(10,1fr);
-    gap: 10px;
-}
-
-.numero{
-    background-color: white;
-    border: 2px solid rgb(0, 0, 0);
-    padding: 15px;
-    cursor: pointer;
-    font-weight: bold;
-    border-radius: 6px;
-    transition: 0.2s;
-}
-
-.numero:hover{
-    background-color: #02020281;
-}
-
-.numero.marcado{
-    background-color: rgb(212, 203, 67);
-    color: white;
-    border-color: rgb(13, 14, 13);
-    cursor: not-allowed;
-}
-
-.contenedor{
-    max-width: 420px;
+.contenedor {
+    max-width: 650px;
     width: 100%;
     text-align: center;
-    padding: 10px;
+    padding: 25px;
+    background: #FFFFFF;
+    border-radius: 22px;
+    box-shadow: 0 5px 25px rgba(190, 100, 140, 0.12);
 }
 
-@media ( max-width: 600px){
-    .tablero{
-        grid-template-columns: repeat(4,1fr);
-        gap: 8px;
-
-    }
+h1 {
+    font-size: 25px;
+    margin: 5px 0 25px;
+    color: #AD527A;
+    text-align: center;
+    letter-spacing: 1px;
 }
 
-.numero{
-    padding: 10px 0;
-    font-size: 13px;
+.tablero {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 8px;
 }
 
-h1{
-    font-size: 22px;
-    margin-bottom: 10px;
-    text-align: left;
-    padding-left: 76px;
+.numero {
+    background: #FCEAF2;
+    color: #AD527A;
+    border: 1px solid #F0C5D8;
+    padding: 12px 0;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
 }
 
-.contador{
+.numero:hover {
+    background: #F7D3E3;
+    transform: scale(1.05);
+}
+
+.numero.marcado {
+    background: #f7f6f8;
+    color: #f4f3f5;
+    border: 1px solid #f5f4f7;
+    cursor: pointer;
+}
+
+.numero.marcado:hover {
+    background: #DDC9F0;
+}
+
+.contador {
     display: flex;
     justify-content: center;
-    gap: 40px;
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 20px;
-    color: rgb(8, 8, 8);
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
 }
 
-.contador p{
-    margin-top: 25px;
+.contador p {
+    padding: 15px 22px;
+    margin: 0;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.contador p:first-child {
+    background: #FCEAF2;
+    color: #AD527A;
+}
+
+.contador p:last-child {
+    background: #EDE1F8;
+    color: #8054A6;
+}
+
+#disponibles {
+    color: #AD527A;
+}
+
+#vendidos {
+    color: #8054A6;
+}
+
+@media (max-width: 600px) {
+    .contenedor {
+        padding: 18px 12px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .tablero {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 7px;
+    }
+
+    .numero {
+        padding: 13px 0;
+        font-size: 14px;
+    }
+
+    .contador {
+        gap: 10px;
+    }
+
+    .contador p {
+        font-size: 15px;
+        padding: 12px 15px;
+    }
 }
